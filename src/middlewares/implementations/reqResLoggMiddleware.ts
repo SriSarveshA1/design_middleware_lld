@@ -16,10 +16,8 @@ export class ReqResLoggerMiddleware implements IMiddleware {
     try {
       console.log("Before the request processed");
       console.log("Request", req);
-      console.log("Response", res);
       this.nextMiddleware.handle(req, res);
       console.log("After the response has been processed");
-      console.log("Request", req);
       console.log("Response", res);
     } catch (error) {
       this.errorHandler.handle(error as BaseMiddleWareError, req, res);
